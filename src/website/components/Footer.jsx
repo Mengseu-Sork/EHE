@@ -4,118 +4,139 @@ import {
     EnvelopeIcon,
 } from "@heroicons/react/24/outline";
 
+import {
+    FaFacebookF,
+    FaLinkedinIn,
+    FaYoutube,
+    FaTelegramPlane,
+} from "react-icons/fa";
+
+import { NavLink } from "react-router-dom";
+
+const menus = [
+    { name: "Home", path: "/" },
+    { name: "About Us", path: "/about" },
+    { name: "Our Work", path: "/programs" },
+    { name: "Get Involved", path: "/projects" },
+    { name: "News & Events", path: "/news" },
+    { name: "Contact", path: "/contact" },
+];
+
+import logo from "../../assets/images/logo.jpg";
+
 export default function Footer() {
     return (
-        <footer className="bg-slate-900 text-white">
-            <div className="max-w-7xl mx-auto px-6 py-16">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <footer className="bg-green-900 text-white">
+            <div className="max-w-full mx-auto px-8 lg:px-12 py-16">
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
                     {/* Organization */}
                     <div>
-                        <div className="flex items-center gap-3 mb-5">
-                            <div className="w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center">
-                                <span className="text-xl">♥</span>
-                            </div>
+                        <div className="flex items-center gap-4 mb-6">
+                            <img
+                                src={logo}
+                                alt="EHE"
+                                className="w-16 h-16 rounded-full bg-white p-1"
+                            />
 
-                            <h3 className="text-2xl font-bold">
-                                HopeWorks
-                            </h3>
+                            <div>
+                                <h3 className="text-2xl font-bold text-white">
+                                    EHE
+                                </h3>
+
+                                <p className="text-green-100 text-sm">
+                                    Environment & Health Education
+                                </p>
+                            </div>
                         </div>
 
-                        <p className="text-slate-300 leading-7">
-                            Empowering communities through education,
-                            healthcare, environmental protection, and
-                            sustainable development initiatives.
+                        <p className="text-green-100 leading-8">
+                            Empowering communities through environmental sustainability,
+                            health awareness, and quality education initiatives across Cambodia.
                         </p>
+
                     </div>
 
                     {/* Quick Links */}
                     <div>
-                        <h4 className="text-lg font-semibold mb-5">
+                        <h4 className="text-xl font-semibold text-[#D4AF37] mb-6">
                             Quick Links
                         </h4>
 
-                        <ul className="space-y-3 text-slate-300">
-                            <li>
-                                <a href="/">Home</a>
-                            </li>
-                            <li>
-                                <a href="/about">About Us</a>
-                            </li>
-                            <li>
-                                <a href="/programs">Our Work</a>
-                            </li>
-                            <li>
-                                <a href="/news">News</a>
-                            </li>
-                        </ul>
-                    </div>
-
-                    {/* Programs */}
-                    <div>
-                        <h4 className="text-lg font-semibold mb-5">
-                            Programs
-                        </h4>
-
-                        <ul className="space-y-3 text-slate-300">
-                            <li>Education</li>
-                            <li>Healthcare</li>
-                            <li>Agriculture</li>
-                            <li>Emergency Relief</li>
+                        <ul className="grid grid-cols-2 gap-6">
+                            {menus.map((menu) => (
+                                <li key={menu.path}>
+                                    <NavLink
+                                        to={menu.path}
+                                        className={({ isActive }) =>
+                                            `transition ${isActive
+                                                ? "text-[#D4AF37] font-semibold"
+                                                : "text-green-100 hover:text-[#D4AF37]"
+                                            }`
+                                        }
+                                    >
+                                        {menu.name}
+                                    </NavLink>
+                                </li>
+                            ))}
                         </ul>
                     </div>
 
                     {/* Contact */}
-                    <div>
-                        <h4 className="text-lg font-semibold mb-5">
-                            Contact Us
+                    <div className="md:col-span-3 lg:col-span-2">
+                        <h4 className="text-xl font-semibold text-[#D4AF37] mb-6">
+                            Contact Information
                         </h4>
 
-                        <div className="space-y-4 text-slate-300">
-                            <div className="flex gap-3">
-                                <MapPinIcon className="w-5 h-5 mt-1 flex-shrink-0" />
-                                <span>
-                                    Phnom Penh, Cambodia
+                        <div className="space-y-5">
+
+                            <div className="flex items-start gap-4">
+                                <MapPinIcon className="w-6 h-6 text-[#D4AF37] flex-shrink-0 mt-1" />
+                                <span className="text-green-100 leading-7">
+                                    Kampong Village, Sangkat Kampong Rotes,
+                                    Krong Stung Sen, Kampong Thom Province, Cambodia
                                 </span>
                             </div>
 
-                            <div className="flex gap-3">
-                                <PhoneIcon className="w-5 h-5 flex-shrink-0" />
-                                <span>
-                                    +855 12 345 678
+                            <div className="flex items-center gap-4">
+                                <PhoneIcon className="w-6 h-6 text-[#D4AF37]" />
+                                <span className="text-green-100">
+                                    (+855) 12 673 634
                                 </span>
                             </div>
 
-                            <div className="flex gap-3">
-                                <EnvelopeIcon className="w-5 h-5 flex-shrink-0" />
-                                <span>
-                                    info@hopeworks.org
+                            <div className="flex items-center gap-4">
+                                <EnvelopeIcon className="w-6 h-6 text-[#D4AF37]" />
+                                <span className="text-green-100 break-all">
+                                    eheo.kgthom@gmail.com
                                 </span>
                             </div>
                         </div>
+
+                        <div className="flex justify-center md:justify-start gap-3 mt-8">
+                            {[FaFacebookF, FaLinkedinIn, FaYoutube, FaTelegramPlane].map(
+                                (Icon, index) => (
+                                    <a
+                                        key={index}
+                                        href="#"
+                                        className="w-10 md:w-12 h-10 md:h-12 rounded-full bg-white/10 hover:bg-[#D4AF37] hover:text-[#052E24] transition-all duration-300 flex items-center justify-center"
+                                    >
+                                        <Icon className="w-6 h-6"/>
+                                    </a>
+                                )
+                            )}
+                        </div>
+
                     </div>
+
                 </div>
 
                 {/* Bottom */}
-                <div className="border-t border-slate-700 mt-12 pt-6 flex flex-col md:flex-row justify-between items-center">
-                    <p className="text-slate-400 text-sm">
-                        © 2026 HopeWorks. All rights reserved.
+                <div className="border-t border-green-800 mt-12 pt-8 text-center">
+                    <p className="text-green-200 text-sm">
+                        © 2026 Environment & Health Education (EHE).
                     </p>
-
-                    <div className="flex gap-6 mt-4 md:mt-0">
-                        <a
-                            href="#"
-                            className="text-slate-400 hover:text-white"
-                        >
-                            Privacy Policy
-                        </a>
-
-                        <a
-                            href="#"
-                            className="text-slate-400 hover:text-white"
-                        >
-                            Terms of Service
-                        </a>
-                    </div>
                 </div>
             </div>
         </footer>

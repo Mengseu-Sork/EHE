@@ -9,83 +9,116 @@ export default function Statistics() {
     const stats = [
         {
             icon: UsersIcon,
-            value: "50,000+",
-            title: "Lives Impacted",
+            value: "2007",
+            title: "Established",
+            description:
+                "Serving communities across Cambodia since our founding.",
         },
         {
             icon: GlobeAltIcon,
-            value: "25",
-            title: "Countries Served",
+            value: "100+",
+            title: "Communities Reached",
+            description:
+                "Supporting local communities through sustainable development initiatives.",
         },
         {
             icon: HeartIcon,
-            value: "200+",
-            title: "Active Projects",
+            value: "17+",
+            title: "Years of Experience",
+            description:
+                "Dedicated to environmental protection, health, and education.",
         },
         {
             icon: ArrowTrendingUpIcon,
-            value: "95%",
-            title: "Success Rate",
+            value: "50+",
+            title: "Community Partners",
+            description:
+                "Working together with local groups, networks, and stakeholders.",
         },
     ];
 
     return (
-        <section className="relative py-20 lg:py-28 overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-green-50">
-            {/* Background Decorations */}
-            <div className="absolute top-0 left-0 w-72 h-72 bg-emerald-200/30 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-green-200/30 rounded-full blur-3xl" />
+        <section className="relative py-10 md:py-16 overflow-hidden bg-gradient-to-br from-green-50 via-white to-emerald-50">
 
-            <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+            {/* Background */}
+            <div className="absolute top-0 left-0 w-72 h-72 bg-emerald-200/20 rounded-full blur-3xl" />
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-green-200/20 rounded-full blur-3xl" />
+
+            <div className="relative max-w-full mx-auto px-4 sm:px-6 lg:px-12">
+
                 {/* Heading */}
-                <div className="text-center max-w-4xl mx-auto mb-16">
-                    <span className="inline-flex items-center px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold mb-5">
-                        Our Global Impact
+                <div className="text-center max-w-4xl mx-auto mb-12 lg:mb-16">
+
+                    <span className="inline-flex items-center px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold">
+                        Our Journey
                     </span>
 
-                    <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
-                        Transforming Lives Through
+                    <h2 className="mt-6 text-xl md:text-2xl lg:text-3xl font-bold text-slate-900">
+                        Strengthening Communities,
                         <span className="block text-emerald-600 mt-2">
-                            Sustainable Development
+                            Protecting Natural Resources
                         </span>
                     </h2>
 
-                    <p className="mt-6 text-lg text-gray-600 leading-relaxed">
-                        Together with communities, partners, and supporters,
-                        we continue creating meaningful and lasting change.
+                    <p className="mt-5 text-base md:text-lg text-slate-600 leading-relaxed max-w-4xl mx-auto">
+                        Since 2007, EHE has worked closely with local communities
+                        to protect natural resources, improve livelihoods,
+                        promote health and education, and support sustainable
+                        development throughout Cambodia.
                     </p>
+
                 </div>
 
-                {/* Statistics */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                {/* Statistics Cards */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
                     {stats.map((item, index) => {
                         const Icon = item.icon;
 
                         return (
                             <div
                                 key={index}
-                                className="group relative bg-white/80 backdrop-blur-lg border border-white shadow-lg rounded-3xl p-8 text-center transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl"
+                                className="
+                                group
+                                bg-white
+                                rounded-2xl
+                                p-4 md:p-6
+                                border border-slate-100
+                                shadow-sm
+                                hover:shadow-lg
+                                transition-all duration-300
+                                text-center
+                            "
                             >
-                                {/* Glow Effect */}
-                                <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-emerald-500/0 via-emerald-500/5 to-green-500/0 opacity-0 group-hover:opacity-100 transition duration-500" />
-
-                                {/* Icon */}
-                                <div className="relative flex items-center justify-center w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 shadow-lg group-hover:scale-110 transition duration-500">
-                                    <Icon className="w-10 h-10 text-white" />
+                                <div
+                                    className="
+                                    w-12 h-12 md:w-14 md:h-14
+                                    mx-auto mb-4
+                                    rounded-xl
+                                    bg-emerald-50
+                                    flex items-center justify-center
+                                    group-hover:bg-emerald-600
+                                    transition-all
+                                "
+                                >
+                                    <Icon className="w-6 h-6 md:w-7 md:h-7 text-emerald-600 group-hover:text-white" />
                                 </div>
 
-                                {/* Number */}
-                                <h3 className="text-2xl lg:text-4xl font-extrabold text-gray-900 mb-2">
+                                <h3 className="text-2xl md:text-3xl font-bold text-slate-900">
                                     {item.value}
                                 </h3>
 
-                                {/* Title */}
-                                <p className="text-gray-600 font-medium text-lg">
+                                <h4 className="mt-2 text-xs md:text-base font-semibold text-slate-800">
                                     {item.title}
+                                </h4>
+
+                                <p className="hidden md:block mt-2 text-sm text-slate-500">
+                                    {item.description}
                                 </p>
                             </div>
                         );
                     })}
                 </div>
+
             </div>
         </section>
     );

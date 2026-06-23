@@ -1,22 +1,55 @@
 import { NavLink } from "react-router-dom";
 import { HeartIcon } from "@heroicons/react/24/solid";
 import { Bars3Icon } from "@heroicons/react/24/outline";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
+    const navRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (
+                navRef.current &&
+                !navRef.current.contains(e.target)
+            ) {
+                setMobileOpen(false);
+            }
+        };
+
+        const handleScroll = () => {
+            setMobileOpen(false);
+        };
+
+        document.addEventListener(
+            "mousedown",
+            handleClickOutside
+        );
+        window.addEventListener("scroll", handleScroll);
+
+        return () => {
+            document.removeEventListener(
+                "mousedown",
+                handleClickOutside
+            );
+            window.removeEventListener(
+                "scroll",
+                handleScroll
+            );
+        };
+    }, []);
 
     const menus = [
         { name: "Home", path: "/" },
         { name: "About", path: "/about" },
-        { name: "Programs", path: "/programs" },
-        { name: "Projects", path: "/projects" },
+        { name: "Our Work", path: "/programs" },
+        { name: "Get Involved", path: "/projects" },
         { name: "News", path: "/news" },
         { name: "Contact", path: "/contact" },
     ];
 
     return (
-        <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <header ref={navRef} className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
             <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="h-20 flex items-center justify-between">
                     {/* Logo */}
@@ -24,17 +57,21 @@ export default function Navbar() {
                         to="/"
                         className="flex items-center gap-3"
                     >
-                        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center shadow-lg">
-                            <HeartIcon className="w-7 h-7 text-white" />
+                        <div className="w-10 md:w-16 h-10 md:h-16 rounded-full flex items-center justify-center shadow-lg">
+                            <img
+                                src={new URL("../../assets/images/logo.jpg", import.meta.url).href}
+                                alt="Logo"
+                                className="w-10 md:w-16 h-10 md:h-16 rounded-full"
+                            />
                         </div>
 
                         <div>
-                            <h1 className="text-2xl font-bold text-slate-900">
-                                HopeWorks
+                            <h1 className="text-xl md:text-3xl font-bold text-green-700">
+                                EHE
                             </h1>
 
                             <p className="text-xs text-slate-500">
-                                Empowering Communities
+                                Environment and Health Education
                             </p>
                         </div>
                     </NavLink>
@@ -58,8 +95,8 @@ export default function Navbar() {
 
                                         <span
                                             className={`absolute left-0 bottom-0 h-[3px] bg-emerald-600 rounded-full transition-all duration-300 ${isActive
-                                                    ? "w-full"
-                                                    : "w-0 group-hover:w-full"
+                                                ? "w-full"
+                                                : "w-0 group-hover:w-full"
                                                 }`}
                                         />
                                     </>
@@ -72,7 +109,7 @@ export default function Navbar() {
                     <div className="hidden lg:flex items-center gap-4">
                         <NavLink
                             to="/donate"
-                            className="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition shadow-lg"
+                            className="px-6 py-2 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition shadow-lg"
                         >
                             Donate
                         </NavLink>
@@ -91,27 +128,40 @@ export default function Navbar() {
 
                 {/* Mobile Menu */}
                 {mobileOpen && (
-                    <div className="lg:hidden border-t border-slate-100 py-4">
-                        <div className="flex flex-col gap-4">
+                    <div className="lg:hidden border-t border-slate-100 py-4 animate-fade-in">
+                        <div className="flex flex-col gap-2">
+
                             {menus.map((menu) => (
                                 <NavLink
                                     key={menu.path}
                                     to={menu.path}
-                                    className="text-slate-700 font-medium"
-                                    onClick={() =>
-                                        setMobileOpen(false)
+                                    onClick={() => setMobileOpen(false)}
+                                    className={({ isActive }) =>
+                                        `flex items-center px-4 py-2 font-medium transition-all duration-300 ${isActive
+                                            ? "text-[#D4AF37] border-l-4 border-[#D4AF37] pl-3"
+                                            : "text-slate-700 hover:text-[#D4AF37]"
+                                        }`
                                     }
                                 >
                                     {menu.name}
                                 </NavLink>
                             ))}
 
-                            <NavLink
-                                to="/donate"
-                                className="bg-emerald-600 text-white px-5 py-3 rounded-xl text-center font-semibold"
-                            >
-                                Donate
-                            </NavLink>
+                            <div className="w-24 pt-3 mt-3 border-t border-slate-200">
+                                <NavLink
+                                    to="/donate"
+                                    onClick={() => setMobileOpen(false)}
+                                    className={({ isActive }) =>
+                                        `block text-center px-5 py-2 rounded-xl font-semibold transition-all duration-300 ${isActive
+                                            ? "bg-emerald-700 text-white"
+                                            : "bg-emerald-600 text-white hover:bg-emerald-700"
+                                        }`
+                                    }
+                                >
+                                    Donate
+                                </NavLink>
+                            </div>
+
                         </div>
                     </div>
                 )}
