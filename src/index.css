@@ -27,3 +27,25 @@ body {
     background: #ffffff;
 }
 
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    width: max-content;
+    animation: marquee 25s linear infinite;
+}
+
+
+@media (max-width: 768px) {
+    .history-swiper .swiper-button-prev,
+    .history-swiper .swiper-button-next {
+        display: none;
+    }
+}

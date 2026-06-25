@@ -1,4 +1,5 @@
 import { useState } from "react";
+import bg from "../../assets/images/contact.jpg";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -27,51 +28,46 @@ export default function Contact() {
   };
 
   return (
-    <section className="py-20">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Hero Banner */}
-        <div className="relative w-full px-8 py-16 rounded-2xl mb-16 overflow-hidden">
-          {/* Background image */}
-          <img
-            src="https://picsum.photos/seed/contact-hero-team/1600/600"
-            alt=""
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          {/* Tinted overlay so text stays readable */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(26,122,94,0.92) 0%, rgba(45,160,122,0.75) 100%)",
-            }}
-          />
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero */}
+      <section className="relative h-[50vh] sm:h-[60vh] md:h-[70vh] flex items-center overflow-hidden">
+        {/* Background image */}
+        <img
+          src={bg}
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {/* Dark overlay for text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/20" />
 
-          <div className="relative z-10">
-            <h1 className="text-5xl font-extrabold text-white mb-4">
-              Contact Us
-            </h1>
-            <p className="text-green-100 text-lg max-w-xl leading-relaxed">
-              We'd love to hear from you. Whether you have questions, want to get involved,or need more information, our team is here to help.
-            </p>
-          </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 md:px-10 w-full -mt-50">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+            Contact Us
+          </h1>
+          <p className="mt-3 md:mt-4 max-w-2xl text-base sm:text-lg text-emerald-50">
+            We'd love to hear from you. Whether you have questions, want to
+            get involved, or need more information, our team is here to help.
+          </p>
         </div>
+      </section>
 
-        {/* Main Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+      {/* Main Content */}
+      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
           {/* Left: Get in Touch */}
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-8">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-6 sm:mb-8">
               Get in Touch
             </h2>
 
             {/* Office */}
-            <div className="flex items-start gap-4 mb-8">
+            <div className="flex items-start gap-4 mb-6 sm:mb-8">
               <div
-                className="flex items-center justify-center w-12 h-12 rounded-lg flex-shrink-0"
+                className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex-shrink-0"
                 style={{ backgroundColor: "#d4f0e6" }}
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   style={{ color: "#1a7a5e" }}
                   fill="none"
                   stroke="currentColor"
@@ -91,7 +87,9 @@ export default function Contact() {
                 </svg>
               </div>
               <div>
-                <p className="font-semibold text-gray-900 mb-1">Our Office</p>
+                <p className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">
+                  Our Office
+                </p>
                 <p className="text-gray-500 text-sm leading-relaxed">
                   123 Hope Street
                   <br />
@@ -101,13 +99,13 @@ export default function Contact() {
             </div>
 
             {/* Phone */}
-            <div className="flex items-start gap-4 mb-8">
+            <div className="flex items-start gap-4 mb-6 sm:mb-8">
               <div
-                className="flex items-center justify-center w-12 h-12 rounded-lg flex-shrink-0"
+                className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex-shrink-0"
                 style={{ backgroundColor: "#d4f0e6" }}
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   style={{ color: "#1a7a5e" }}
                   fill="none"
                   stroke="currentColor"
@@ -122,20 +120,22 @@ export default function Contact() {
                 </svg>
               </div>
               <div>
-                <p className="font-semibold text-gray-900 mb-1">Phone</p>
+                <p className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">
+                  Phone
+                </p>
                 <p className="text-gray-500 text-sm">+1 (555) 123-4567</p>
                 <p className="text-gray-500 text-sm">+1 (555) 123-4568 (Fax)</p>
               </div>
             </div>
 
             {/* Email */}
-            <div className="flex items-start gap-4 mb-8">
+            <div className="flex items-start gap-4 mb-6 sm:mb-8">
               <div
-                className="flex items-center justify-center w-12 h-12 rounded-lg flex-shrink-0"
+                className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex-shrink-0"
                 style={{ backgroundColor: "#d4f0e6" }}
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   style={{ color: "#1a7a5e" }}
                   fill="none"
                   stroke="currentColor"
@@ -150,9 +150,13 @@ export default function Contact() {
                 </svg>
               </div>
               <div>
-                <p className="font-semibold text-gray-900 mb-1">Email</p>
-                <p className="text-gray-500 text-sm">info@organization.org</p>
-                <p className="text-gray-500 text-sm">
+                <p className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">
+                  Email
+                </p>
+                <p className="text-gray-500 text-sm break-all">
+                  info@organization.org
+                </p>
+                <p className="text-gray-500 text-sm break-all">
                   support@organization.org
                 </p>
               </div>
@@ -161,11 +165,11 @@ export default function Contact() {
             {/* Hours */}
             <div className="flex items-start gap-4">
               <div
-                className="flex items-center justify-center w-12 h-12 rounded-lg flex-shrink-0"
+                className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-lg flex-shrink-0"
                 style={{ backgroundColor: "#d4f0e6" }}
               >
                 <svg
-                  className="w-5 h-5"
+                  className="w-4 h-4 sm:w-5 sm:h-5"
                   style={{ color: "#1a7a5e" }}
                   fill="none"
                   stroke="currentColor"
@@ -180,7 +184,9 @@ export default function Contact() {
                 </svg>
               </div>
               <div>
-                <p className="font-semibold text-gray-900 mb-1">Office Hours</p>
+                <p className="font-semibold text-gray-900 mb-1 text-sm sm:text-base">
+                  Office Hours
+                </p>
                 <p className="text-gray-500 text-sm">
                   Monday – Friday: 9:00 AM – 5:00 PM
                 </p>
@@ -192,12 +198,12 @@ export default function Contact() {
           </div>
 
           {/* Right: Send Us a Message */}
-          <div className="bg-gray-50 rounded-2xl p-8 shadow-sm">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+          <div className="bg-gray-50 rounded-2xl p-5 sm:p-6 md:p-8 shadow-sm">
+            <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-5 sm:mb-6">
               Send Us a Message
             </h2>
 
-            <div className="grid grid-cols-2 gap-4 mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                   First Name <span className="text-red-500">*</span>
@@ -288,13 +294,23 @@ export default function Contact() {
               style={{ backgroundColor: "#1a7a5e" }}
             >
               Send Message
-              <svg className="w-4 h-4 rotate-45" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              <svg
+                className="w-4 h-4 rotate-45"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                />
               </svg>
             </button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
