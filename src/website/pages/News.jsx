@@ -77,9 +77,9 @@ export default function News() {
         {/* Dark overlay for text contrast */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/20" />
 
-        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 md:px-10 w-full -mt-50">
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 md:px-10 w-full">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white">
-            News & Updates
+            News & Updatesx
           </h1>
           <p className="mt-3 md:mt-4 max-w-2xl text-base sm:text-lg text-emerald-50">
             Stay informed about our latest projects, success stories, and the
